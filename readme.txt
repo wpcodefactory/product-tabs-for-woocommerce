@@ -1,10 +1,10 @@
 === Additional Custom Product Tabs for WooCommerce ===
 Contributors: wpcodefactory, anbinder, karzin, omardabbas, aegkr
 Tags: woocommerce, product tabs, product, tab, tabs
-Requires at least: 4.4
-Tested up to: 7.1
+Requires at least: 4.7
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.1
+Stable tag: 2.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,44 +12,73 @@ Manage product tabs in WooCommerce. Beautifully.
 
 == Description ==
 
-**Additional Custom Product Tabs for WooCommerce** plugin lets you:
+**Additional Custom Product Tabs for WooCommerce** lets you add your own tabs to the product page and change the tabs that WooCommerce adds.
 
-* Customize WooCommerce **standard product tabs**.
-* Add **custom product tabs** globally for all products, or on per product basis.
-* And more...
-
-### &#9989; Standard WooCommerce Product Tabs ###
-
-For standard WooCommerce product tabs (i.e., "Description", "Additional information" and "Reviews") you can:
-
-* **Remove** tab completely for all products.
-* Change tab's **position**.
-* Change tab's **title**.
+* Add **custom product tabs** to all products, to some products or categories, or to one product.
+* Change or remove the **standard product tabs** of WooCommerce.
+* Add an **FAQ tab** with questions and answers.
+* Write a tab with **AI** (optional).
+* Show product data in a tab with **shortcodes**.
 
 ### &#9989; Custom Product Tabs ###
 
 For each custom product tab you can set:
 
 * Tab's **title**.
-* Tab's **ID** (i.e., link).
+* Tab's **ID**, for a link that opens the tab, e.g., `#tab-size-guide`.
 * Tab's **position**.
-* Tab's **content**.
+* Tab's **content**, with the WordPress editor or as text. Shortcodes of other plugins work too, e.g., contact forms and videos.
 
-For each global (i.e., all products) product tab you can also set **products/categories to show/hide** it for.
+For each tab for all products you can also set the **products and categories to show or hide** it for. Category rules can cover subcategories.
+
+You can add as many tabs as you need.
+
+### &#9989; FAQ Tabs ###
+
+Set the type of a tab to "Questions and answers", and add your questions. Shoppers click a question to open the answer. It works without JavaScript, and uses the fonts and colors of your theme.
+
+### &#9989; Write with AI (Optional) ###
+
+Click "Write with AI" next to a tab to get a first text, or questions and answers: care, size, shipping, how to use, and more. It uses the facts of your product, and marks the facts that are missing, so you can fill them in. The text goes into the field, and nothing is saved until you save.
+
+AI works with WPFactory AI credits. The plugin does everything else without it.
+
+### &#9989; Standard WooCommerce Product Tabs ###
+
+For the standard WooCommerce product tabs ("Description", "Additional information" and "Reviews") you can:
+
+* **Remove** the tab from all products.
+* Change the tab's **position**.
+* Change the tab's **title**.
+
+### &#9989; Variations Tabs ###
+
+* Add a tab for each variation of a variable product.
 
 ### &#9989; Shortcodes ###
 
-In product tab's title and content you can use plugin's shortcodes: `[alg_wc_pt_product_meta]` and `[alg_wc_pt_product_function]`. This is especially useful in global (i.e., all products) tabs. For example, you can output some custom field value in your custom tabs for all products at once:
+In tab titles and content you can use the plugin's shortcodes. For example, you can show a custom field of each product in one tab for all products:
 
 `
 [alg_wc_pt_product_meta key="my_custom_field"]
 `
 
-Or, for example, you could add stock quantity info:
+Or the stock quantity:
 
 `
 Stock: [alg_wc_pt_product_function name="get_stock_quantity"]
 `
+
+### &#127942; Pro Version ###
+
+With [Additional Custom Product Tabs for WooCommerce Pro](https://wpfactory.com/item/product-tabs-for-woocommerce-plugin/) you can also:
+
+* Write a tab for **all products of a category** with AI: you get drafts to review, and shoppers see only what you approve.
+* Write **question sets** once, and use them in the FAQ tab for categories, tags or brands.
+* Show or hide a tab by product **tag** or **brand**.
+* Show a tab only to chosen **user roles**, or only to guests.
+* Set a **start date** and an **end date** for a tab.
+* Remove the standard tabs from **chosen products or categories** only.
 
 ### &#128472; Feedback ###
 
@@ -66,12 +95,40 @@ Stock: [alg_wc_pt_product_function name="get_stock_quantity"]
 2. Activate the plugin through the "Plugins" menu in WordPress.
 3. Go to "WPFactory > Product Tabs".
 
+== External services ==
+
+This plugin can use WPFactory AI (https://ai.wpfactory.com), a service by WPFactory, for its AI features, paid with WPFactory credits. Nothing is sent until a site administrator connects the site on the AI Credits screen with an email address and a 6-digit code sent to it. When connecting, the site address and that email address are sent. After that, the text of each AI request the plugin makes is sent when a user starts it; WPFactory AI passes it to Anthropic, its AI provider, to produce the answer. WPFactory AI keeps only numbers about each request (tokens, credits, time), never its content. Terms: https://wpfactory.com/terms-conditions/#wpfactory-ai Privacy: https://wpfactory.com/privacy-policy/#wpfactory-ai
+
+For product tabs, a request has the name of the store and its language, the title of the tab and your notes, and for one product its name, descriptions, categories, attributes, weight and size. For a tab for all products, or about shipping, it also has the currency, the shipping methods and the texts of your terms and refund pages. No customer or order data is sent.
+
 == Screenshots ==
 
 1. Plugin admin area.
 2. Setting product tabs on per product basis.
 
 == Changelog ==
+
+= 2.0.0 - 26/12/2026 =
+* Fix - Forms and videos from the shortcodes of other plugins were missing in the tabs.
+* Fix - Tab titles with quote marks were cut when a product was saved.
+* Fix - Tabs were hidden on all products when the "IDs" type was selected and the fields were empty.
+* Fix - Backslashes were removed from the tabs content when a product was saved.
+* Fix - "Total number of custom tabs" set to 0 on a product was ignored.
+* Fix - A product's own tab was empty when the product was shown inside another page.
+* Security - Shortcodes outside of the product tabs no longer show hidden data of products that the author of the page cannot edit.
+* Dev - Settings page has a new, simpler design, and works well on phones.
+* Dev - FAQ tabs: a tab can have questions and answers. For all products and per product.
+* Dev - "Write with AI" for the text or the questions of a tab (optional, with WPFactory AI credits).
+* Dev - Custom Tabs: All Products - The WordPress editor can be used for the content.
+* Dev - Custom Tabs: All Products - Category rules can cover subcategories.
+* Dev - Custom Tabs: All Products - "Show" rules can be combined: all must match, or one is enough.
+* Dev - Custom Tabs: All Products - A warning is shown when two tabs have the same ID.
+* Dev - Custom Tabs: All Products - Products are found with a search. The page opens fast in stores with many products.
+* Dev - Shortcodes - `[alg_wc_pt_product_function]` - More functions allowed, e.g., `is_in_stock`, `get_date_created`.
+* Dev - WPFactory AI - Library added (v1.8.0).
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Requires at least: 4.7.
+* Tested up to: 7.2.
 
 = 1.8.1 - 23/11/2026 =
 * WC tested up to: 11.3.
@@ -139,7 +196,7 @@ Stock: [alg_wc_pt_product_function name="get_stock_quantity"]
 * Tested up to: 6.5.
 
 = 1.6.0 - 06/01/2024 =
-* Dev – "High-Performance Order Storage (HPOS)" compatibility.
+* Dev - "High-Performance Order Storage (HPOS)" compatibility.
 * Dev - PHP 8.2 compatibility - "Creation of dynamic property is deprecated" notice fixed.
 * Dev - Code refactoring.
 * WC tested up to: 8.4.

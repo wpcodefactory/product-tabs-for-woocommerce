@@ -85,10 +85,8 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs' ) ) :
 				return;
 			}
 
-			// Load libs.
-			if ( is_admin() ) {
-				require_once plugin_dir_path( ALG_WC_PRODUCT_TABS_FILE ) . 'vendor/autoload.php';
-			}
+			// Load libs. The AI library answers its site check on any request.
+			require_once plugin_dir_path( ALG_WC_PRODUCT_TABS_FILE ) . 'vendor/autoload.php';
 
 			// Declare compatibility with custom order tables for WooCommerce.
 			add_action( 'before_woocommerce_init', array( $this, 'wc_declare_compatibility' ) );
@@ -139,6 +137,12 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs' ) ) :
 		 * @since   1.3.0
 		 */
 		public function includes() {
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-product-tabs-faq.php';
+			Alg_WC_Product_Tabs_FAQ::init();
+
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-product-tabs-ai.php';
+			Alg_WC_Product_Tabs_AI::init();
+
 			$this->core = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-product-tabs-core.php';
 		}
 
@@ -262,6 +266,15 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs' ) ) :
 		 * @since   1.2.0
 		 */
 		public function version_updated() {
+			// New store: no older version was saved here. It gets the new defaults, all others keep their old behaviour.
+			if (
+				'' === get_option( 'alg_wc_product_tabs_version', '' ) &&
+				false === get_option( 'alg_wc_product_tabs_global_tabs_enabled' ) &&
+				false === get_option( 'alg_custom_product_tabs_title_global_1' )
+			) {
+				update_option( 'alg_wc_product_tabs_first_version', $this->version );
+			}
+
 			update_option( 'alg_wc_product_tabs_version', $this->version );
 		}
 

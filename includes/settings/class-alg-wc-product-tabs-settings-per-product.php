@@ -34,6 +34,20 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Per_Product' ) ) :
 			if ( 'yes' === get_option( 'alg_custom_product_tabs_local_enabled', 'yes' ) ) {
 				add_action( 'add_meta_boxes', array( $this, 'add_custom_tabs_meta_box' ) );
 				add_action( 'save_post_product', array( $this, 'save_custom_tabs_meta_box' ), 100 );
+				add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
+			}
+		}
+
+		/**
+		 * Enqueue scripts.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 */
+		public function enqueue_scripts() {
+			$screen = get_current_screen();
+			if ( $screen && 'post' === $screen->base && 'product' === $screen->post_type ) {
+				Alg_WC_Product_Tabs_FAQ::enqueue_editor();
 			}
 		}
 
@@ -75,12 +89,7 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Per_Product' ) ) :
 			// Save: title, id, priority, content.
 			$options                         = array( 'title', 'id', 'priority', 'content' );
 			$default_total_custom_tabs       = get_option( 'alg_custom_product_tabs_local_total_number_default', 1 );
-			$total_custom_tabs_before_saving = get_post_meta( $product_id, '_alg_custom_product_tabs_local_total_number', true );
-			$total_custom_tabs_before_saving = (
-				$total_custom_tabs_before_saving ?
-				$total_custom_tabs_before_saving :
-				$default_total_custom_tabs
-			);
+			$total_custom_tabs_before_saving = alg_wc_product_tabs()->core->get_local_total_number( $product_id );
 			for ( $i = 1; $i <= $total_custom_tabs_before_saving; $i++ ) {
 				foreach ( $options as $option ) {
 					$option_id = 'alg_custom_product_tabs_' . $option . '_local_' . $i;
@@ -88,8 +97,22 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Per_Product' ) ) :
 						update_post_meta(
 							$product_id,
 							'_' . $option_id,
-							wp_kses_post( trim( wp_unslash( $_POST[ $option_id ] ) ) ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+							wp_slash( wp_kses_post( trim( wp_unslash( $_POST[ $option_id ] ) ) ) ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 						);
+					}
+				}
+
+				// Save: type, questions and answers. Nothing is added to products that do not use them.
+				$type_id = 'alg_custom_product_tabs_type_local_' . $i;
+				$faq_id  = 'alg_custom_product_tabs_faq_local_' . $i;
+				if ( isset( $_POST[ $type_id ] ) ) {
+					$type = ( 'faq' === $_POST[ $type_id ] ? 'faq' : 'text' );
+					if ( 'faq' === $type || metadata_exists( 'post', $product_id, '_' . $type_id ) ) {
+						update_post_meta( $product_id, '_' . $type_id, $type );
+					}
+					$rows = Alg_WC_Product_Tabs_FAQ::sanitize_rows( isset( $_POST[ $faq_id ] ) ? wp_unslash( $_POST[ $faq_id ] ) : array() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+					if ( $rows || metadata_exists( 'post', $product_id, '_' . $faq_id ) ) {
+						update_post_meta( $product_id, '_' . $faq_id, wp_slash( $rows ) );
 					}
 				}
 			}
@@ -98,7 +121,7 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Per_Product' ) ) :
 			$option_id         = 'alg_custom_product_tabs_local_total_number';
 			$total_custom_tabs = (
 				isset( $_POST[ $option_id ] ) ?
-				intval( $_POST[ $option_id ] ) :
+				max( 0, intval( $_POST[ $option_id ] ) ) :
 				$default_total_custom_tabs
 			);
 			update_post_meta( $product_id, '_' . $option_id, $total_custom_tabs );
@@ -132,10 +155,7 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Per_Product' ) ) :
 		 */
 		public function create_custom_tabs_meta_box() {
 			$product_id        = get_the_ID();
-			$total_custom_tabs = get_post_meta( $product_id, '_alg_custom_product_tabs_local_total_number', true );
-			if ( ! $total_custom_tabs ) {
-				$total_custom_tabs = get_option( 'alg_custom_product_tabs_local_total_number_default', 1 );
-			}
+			$total_custom_tabs = alg_wc_product_tabs()->core->get_local_total_number( $product_id );
 
 			$option_name = 'alg_custom_product_tabs_local_total_number';
 
@@ -144,7 +164,7 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Per_Product' ) ) :
 			$html .= '<table>';
 			$html .= '<tr>';
 			$html .= '<th>';
-			$html .= __( 'Total number of custom tabs', 'product-tabs-for-woocommerce' );
+			$html .= '<label for="' . $option_name . '">' . __( 'Total number of custom tabs', 'product-tabs-for-woocommerce' ) . '</label>';
 			$html .= '</th>';
 			$html .= '<td>';
 			$html .= '<input
@@ -171,21 +191,32 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Per_Product' ) ) :
 				array(
 					'id'    => 'alg_custom_product_tabs_id_local_',
 					'title' => __( 'ID', 'product-tabs-for-woocommerce' ),
-					'tip'   => __( 'This must be unique and cannot be empty.', 'product-tabs-for-woocommerce' ),
+					'tip'   => __( 'Used in the link to the tab: #tab-ID. Each tab needs its own ID.', 'product-tabs-for-woocommerce' ),
 					'type'  => 'text',
 					'style' => 'width:100%;',
 				),
 				array(
 					'id'    => 'alg_custom_product_tabs_priority_local_',
 					'title' => __( 'Position', 'product-tabs-for-woocommerce' ),
+					'tip'   => __( 'Tabs with a lower number come first. Description is 10, Additional information is 20 and Reviews is 30, unless changed in the settings.', 'product-tabs-for-woocommerce' ),
 					'type'  => 'number',
 					'style' => 'width:50%;min-width:150px;',
+				),
+				array(
+					'id'    => 'alg_custom_product_tabs_type_local_',
+					'title' => __( 'Type', 'product-tabs-for-woocommerce' ),
+					'type'  => 'type',
 				),
 				array(
 					'id'    => 'alg_custom_product_tabs_content_local_',
 					'title' => __( 'Content', 'product-tabs-for-woocommerce' ),
 					'type'  => 'textarea',
 					'style' => 'width:100%;height:300px;',
+				),
+				array(
+					'id'    => 'alg_custom_product_tabs_faq_local_',
+					'title' => __( 'Questions and answers', 'product-tabs-for-woocommerce' ),
+					'type'  => 'faq',
 				),
 			);
 			for ( $i = 1; $i <= $total_custom_tabs; $i++ ) {
@@ -209,8 +240,18 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Per_Product' ) ) :
 								type="' . $option['type'] . '"
 								id="' . $option_id . '"
 								name="' . $option_id . '"
-								value="' . $option_value . '"
+								value="' . esc_attr( $option_value ) . '"
 							/>';
+							break;
+						case 'type':
+							$the_field = '<select id="' . $option_id . '" name="' . $option_id . '">';
+							foreach ( Alg_WC_Product_Tabs_FAQ::get_types() as $type => $type_title ) {
+								$the_field .= '<option value="' . $type . '"' . selected( ( $option_value ? $option_value : 'text' ), $type, false ) . '>' . esc_html( $type_title ) . '</option>';
+							}
+							$the_field .= '</select>' . Alg_WC_Product_Tabs_AI::get_button_html( 'local_' . $i );
+							break;
+						case 'faq':
+							$the_field = Alg_WC_Product_Tabs_FAQ::get_field_html( $option_id, $option_value );
 							break;
 						case 'textarea':
 							if ( 'yes' === get_option( 'alg_custom_product_tabs_local_wp_editor_enabled', 'yes' ) ) {
@@ -223,13 +264,13 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Per_Product' ) ) :
 									id="' . $option_id . '"
 									name="' . $option_id . '"
 								>' .
-									$option_value .
+									esc_textarea( $option_value ) .
 								'</textarea>';
 							}
 							break;
 					}
 					$data[] = array(
-						$option['title'] .
+						( 'faq' === $option['type'] ? $option['title'] : '<label for="' . $option_id . '">' . $option['title'] . '</label>' ) .
 						(
 							! empty( $option['tip'] ) ?
 							wc_help_tip( $option['tip'], true ) :
@@ -331,6 +372,8 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Per_Product' ) ) :
 			$allowed_html['button']['aria-pressed'] = true;
 
 			$allowed_html['textarea']['autocomplete'] = true;
+
+			$allowed_html['label']['for'] = true;
 
 			$allowed_html['option'] = array(
 				'value'    => true,

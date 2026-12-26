@@ -1,0 +1,18 @@
+/* Product Tabs for WooCommerce: tabs with questions and answers. Colors and fonts come from the theme. */
+.alg-wc-pt-faq__item {
+	border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.alg-wc-pt-faq__item > summary {
+	padding: 0.8em 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.alg-wc-pt-faq__answer {
+	padding: 0 0 0.8em 1.1em;
+}
+
+.alg-wc-pt-faq__answer > :last-child {
+	margin-bottom: 0;
+}

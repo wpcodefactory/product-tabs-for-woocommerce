@@ -35,60 +35,72 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Global' ) ) :
 		}
 
 		/**
-		 * Get products.
+		 * Get names of the chosen products. All other products are found with the search in the field.
 		 *
-		 * @version 1.8.0
-		 * @since   1.0.0
+		 * @version 2.0.0
+		 * @since   2.0.0
 		 *
-		 * @param array $products Products.
+		 * @param array $product_ids Product IDs.
 		 *
-		 * @todo (dev) Use AJAX instead!
-		 * @todo (dev) Use `wc_get_products()`.
-		 * @todo (dev) Correct way to get SKU would be `$product = wc_get_product( $product_id ); $sku = $product->get_sku();`.
+		 * @return array
 		 */
-		public function get_products( $products ) {
+		public function get_chosen_products( $product_ids ) {
 			$do_add_sku = ( 'yes' === get_option( 'alg_custom_product_tabs_global_add_sku_to_products_list', 'no' ) );
-
-			$product_query_args = array(
-				'post_type'      => 'product',
-				'post_status'    => 'any',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-			);
-
-			$product_loop = new WP_Query( $product_query_args );
-
-			foreach ( $product_loop->posts as $product_id ) {
-				$maybe_sku = '';
-				if ( $do_add_sku ) {
-					$sku = get_post_meta( $product_id, '_sku', true );
-					if ( '' !== $sku ) {
-						$maybe_sku = ' (' . $sku . ')';
-					}
+			$products   = array();
+			foreach ( array_filter( array_map( 'intval', (array) $product_ids ) ) as $product_id ) {
+				if ( 'product' !== get_post_type( $product_id ) || in_array( get_post_status( $product_id ), array( 'trash', 'auto-draft' ), true ) ) {
+					continue;
 				}
-
-				$products[ $product_id ] = (
-					get_the_title( $product_id ) .
-					' (#' . $product_id . ')' .
-					$maybe_sku
-				);
+				$sku                     = ( $do_add_sku ? (string) get_post_meta( $product_id, '_sku', true ) : '' );
+				$products[ $product_id ] = get_the_title( $product_id ) . ' (#' . $product_id . ')' . ( '' !== $sku ? ' (' . $sku . ')' : '' );
 			}
 			return $products;
 		}
 
 		/**
+		 * Get a warning for a tab ID that another tab uses too. Only one of such tabs is shown.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 *
+		 * @param int $i     Tab number.
+		 * @param int $total Total number of tabs.
+		 *
+		 * @return string
+		 */
+		public function get_id_warning( $i, $total ) {
+			$get_id = function ( $n ) {
+				$id = sanitize_title( get_option( 'alg_custom_product_tabs_id_global_' . $n, 'global_' . $n ) );
+				return ( '' !== $id ? $id : 'global_' . $n );
+			};
+			$id     = $get_id( $i );
+			if ( in_array( $id, array( 'description', 'additional_information', 'reviews' ), true ) ) {
+				return __( 'This is the ID of a standard tab. Your tab replaces it.', 'product-tabs-for-woocommerce' );
+			}
+			for ( $n = 1; $n <= $total; $n++ ) {
+				if ( $n !== $i && $id === $get_id( $n ) ) {
+					return sprintf(
+						/* Translators: %d: Tab number. */
+						__( 'Tab #%d has the same ID. If both are for the same product, only the last one is shown.', 'product-tabs-for-woocommerce' ),
+						$n
+					);
+				}
+			}
+			return '';
+		}
+
+		/**
 		 * Get products show/hide settings.
 		 *
-		 * @version 1.2.0
+		 * @version 2.0.0
 		 * @since   1.1.3
 		 *
-		 * @param array       $values      The current settings values.
-		 * @param string      $option_type The type of option (e.g., 'text_skus', 'text_ids', 'multiselect').
-		 * @param array|false $products    The array of products, or false if not applicable.
+		 * @param array  $values      The current settings values.
+		 * @param string $option_type The type of option (e.g., 'text_skus', 'text_ids', 'multiselect').
 		 *
 		 * @return array The modified settings values.
 		 */
-		public function get_products_show_hide_settings( $values, $option_type, $products = false ) {
+		public function get_products_show_hide_settings( $values, $option_type ) {
 			switch ( $option_type ) {
 				case 'text_skus':
 					$values['type'] = 'text';
@@ -101,9 +113,13 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Global' ) ) :
 					$values['css']  = 'width:100%;';
 					break;
 				default: // 'multiselect'
-					$values['type']    = 'multiselect';
-					$values['class']   = 'chosen_select';
-					$values['options'] = $products;
+					$values['type']              = 'multiselect';
+					$values['class']             = 'wc-product-search';
+					$values['options']           = $this->get_chosen_products( get_option( $values['id'], array() ) );
+					$values['custom_attributes'] = array(
+						'data-action'      => 'woocommerce_json_search_products',
+						'data-placeholder' => __( 'Search for a product&hellip;', 'product-tabs-for-woocommerce' ),
+					);
 					break;
 			}
 			return $values;
@@ -150,11 +166,6 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Global' ) ) :
 		public function get_settings() {
 			// Prepare data.
 			$products_option_type = get_option( 'alg_custom_product_tabs_global_show_hide_products_option_type', 'multiselect' );
-			$products             = (
-				'multiselect' === $products_option_type ?
-				$this->get_products( array() ) :
-				false
-			);
 			$product_cats         = $this->get_product_terms( 'product_cat' );
 
 			// Main settings.
@@ -162,7 +173,8 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Global' ) ) :
 				array(
 					'title' => __( 'Custom Product Tabs: All Products', 'product-tabs-for-woocommerce' ),
 					'type'  => 'title',
-					'desc'  => __( 'This section lets you add custom product tabs for all products globally. You can use shortcodes in tab\'s content.', 'product-tabs-for-woocommerce' ),
+					'desc'  => __( 'This section lets you add custom product tabs for all products globally. You can use shortcodes in tab\'s content.', 'product-tabs-for-woocommerce' ) . ' ' .
+						__( 'A tab is shown when it has a title and content.', 'product-tabs-for-woocommerce' ),
 					'id'    => 'alg_custom_product_tabs_options',
 				),
 				array(
@@ -189,7 +201,8 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Global' ) ) :
 			// Tabs settings.
 			$total_tabs = get_option( 'alg_custom_product_tabs_global_total_number', 1 );
 			for ( $i = 1; $i <= $total_tabs; $i++ ) {
-				$settings = array_merge(
+				$id_warning = $this->get_id_warning( $i, $total_tabs );
+				$settings   = array_merge(
 					$settings,
 					array(
 						array(
@@ -207,24 +220,41 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Global' ) ) :
 						),
 						array(
 							'title'    => __( 'ID', 'product-tabs-for-woocommerce' ),
-							'desc_tip' => __( 'This must be unique and cannot be empty.', 'product-tabs-for-woocommerce' ),
+							'desc_tip' => __( 'Used in the link to the tab: #tab-ID. Each tab needs its own ID.', 'product-tabs-for-woocommerce' ),
+							'desc'     => ( '' !== $id_warning ? '<p class="description alg-wc-pt-warning">' . $id_warning . '</p>' : '' ),
 							'id'       => 'alg_custom_product_tabs_id_global_' . $i,
 							'default'  => 'global_' . $i,
 							'type'     => 'text',
 						),
 						array(
-							'title'   => __( 'Position', 'product-tabs-for-woocommerce' ),
-							'id'      => 'alg_custom_product_tabs_priority_global_' . $i,
-							'default' => ( 40 + $i - 1 ),
-							'type'    => 'number',
+							'title'    => __( 'Position', 'product-tabs-for-woocommerce' ),
+							'desc_tip' => __( 'Tabs with a lower number come first. Description is 10, Additional information is 20 and Reviews is 30, unless changed in "Standard Tabs".', 'product-tabs-for-woocommerce' ),
+							'id'       => 'alg_custom_product_tabs_priority_global_' . $i,
+							'default'  => ( 40 + $i - 1 ),
+							'type'     => 'number',
 						),
 						array(
-							'title'    => __( 'Content', 'product-tabs-for-woocommerce' ),
+							'title'   => __( 'Type', 'product-tabs-for-woocommerce' ),
+							'id'      => 'alg_custom_product_tabs_type_global_' . $i,
+							'default' => 'text',
+							'type'    => 'alg_wc_pt_type',
+							'options' => Alg_WC_Product_Tabs_FAQ::get_types(),
+						),
+						array(
+							'title'            => __( 'Content', 'product-tabs-for-woocommerce' ),
+							'desc_tip'         => __( 'You can use shortcodes here.', 'product-tabs-for-woocommerce' ),
+							'id'               => 'alg_custom_product_tabs_content_global_' . $i,
+							'default'          => '',
+							'type'             => 'textarea',
+							'css'              => 'width:100%;height:200px;',
+							'alg_wc_pt_editor' => true,
+						),
+						array(
+							'title'    => __( 'Questions and answers', 'product-tabs-for-woocommerce' ),
 							'desc_tip' => __( 'You can use shortcodes here.', 'product-tabs-for-woocommerce' ),
-							'id'       => 'alg_custom_product_tabs_content_global_' . $i,
-							'default'  => '',
-							'type'     => 'textarea',
-							'css'      => 'width:100%;height:200px;',
+							'id'       => 'alg_custom_product_tabs_faq_global_' . $i,
+							'default'  => array(),
+							'type'     => 'alg_wc_pt_faq',
 						),
 						$this->get_products_show_hide_settings(
 							array(
@@ -234,8 +264,7 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Global' ) ) :
 								'id'       => 'alg_custom_product_tabs_title_global_hide_in_product_ids_' . $i,
 								'default'  => '',
 							),
-							$products_option_type,
-							$products
+							$products_option_type
 						),
 						array(
 							'title'    => __( 'Categories to hide this tab for', 'product-tabs-for-woocommerce' ),
@@ -255,8 +284,7 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Global' ) ) :
 								'id'       => 'alg_custom_product_tabs_title_global_show_in_product_ids_' . $i,
 								'default'  => '',
 							),
-							$products_option_type,
-							$products
+							$products_option_type
 						),
 						array(
 							'title'    => __( 'Categories to show this tab for', 'product-tabs-for-woocommerce' ),
@@ -307,6 +335,32 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Global' ) ) :
 					'type'     => 'checkbox',
 				);
 			}
+			$settings[] = array(
+				'title'    => __( 'When a tab has several "show" rules', 'product-tabs-for-woocommerce' ),
+				'desc_tip' => __( 'For example, a tab with one product and one category to show it for. The "hide" rules always win.', 'product-tabs-for-woocommerce' ),
+				'id'       => 'alg_custom_product_tabs_global_show_rules_match',
+				'default'  => ( alg_wc_product_tabs()->core->is_new_store() ? 'any' : 'all' ),
+				'type'     => 'select',
+				'options'  => array(
+					'all' => __( 'The product must match all of them', 'product-tabs-for-woocommerce' ),
+					'any' => __( 'One match is enough', 'product-tabs-for-woocommerce' ),
+				),
+			);
+			$settings[] = array(
+				'title'   => __( 'Subcategories', 'product-tabs-for-woocommerce' ),
+				'desc'    => __( 'Category rules also cover products in subcategories', 'product-tabs-for-woocommerce' ),
+				'id'      => 'alg_custom_product_tabs_global_subcategories',
+				'default' => alg_wc_product_tabs()->core->get_new_store_default(),
+				'type'    => 'checkbox',
+			);
+			$settings[] = array(
+				'title'    => __( 'Enable WP editor', 'product-tabs-for-woocommerce' ),
+				'desc'     => __( 'Enable', 'product-tabs-for-woocommerce' ),
+				'desc_tip' => __( 'Shows the WordPress editor for the content of the tabs, instead of a plain text box.', 'product-tabs-for-woocommerce' ),
+				'id'       => 'alg_custom_product_tabs_global_wp_editor_enabled',
+				'default'  => alg_wc_product_tabs()->core->get_new_store_default(),
+				'type'     => 'checkbox',
+			);
 			$settings = array_merge(
 				$settings,
 				array(

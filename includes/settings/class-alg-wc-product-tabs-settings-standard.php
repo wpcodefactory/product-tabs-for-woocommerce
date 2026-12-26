@@ -45,7 +45,8 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_Standard' ) ) :
 				array(
 					'title' => __( 'Standard Product Tabs Options', 'product-tabs-for-woocommerce' ),
 					'type'  => 'title',
-					'desc'  => __( 'This section lets you customize standard product tabs.', 'product-tabs-for-woocommerce' ),
+					'desc'  => __( 'This section lets you customize standard product tabs.', 'product-tabs-for-woocommerce' ) . ' ' .
+						__( 'Tabs with a lower position number come first.', 'product-tabs-for-woocommerce' ),
 					'id'    => 'alg_product_info_product_tabs_options',
 				),
 				array(

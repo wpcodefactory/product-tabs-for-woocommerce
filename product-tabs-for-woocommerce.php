@@ -3,10 +3,10 @@
  * Plugin Name: Additional Custom Product Tabs for WooCommerce
  * Plugin URI: https://wpfactory.com/item/product-tabs-for-woocommerce-plugin/
  * Description: Manage product tabs in WooCommerce. Beautifully.
- * Version: 1.8.1
+ * Version: 2.0.0
  * Author: WPFactory
  * Author URI: https://wpfactory.com
- * Requires at least: 4.4
+ * Requires at least: 4.7
  * Requires PHP: 7.4
  * Text Domain: product-tabs-for-woocommerce
  * Domain Path: /langs
@@ -56,7 +56,7 @@ if ( 'product-tabs-for-woocommerce.php' === basename( __FILE__ ) ) {
 /**
  * Plugin version.
  */
-defined( 'ALG_WC_PRODUCT_TABS_VERSION' ) || define( 'ALG_WC_PRODUCT_TABS_VERSION', '1.8.1' );
+defined( 'ALG_WC_PRODUCT_TABS_VERSION' ) || define( 'ALG_WC_PRODUCT_TABS_VERSION', '2.0.0' );
 
 /**
  * Plugin file.

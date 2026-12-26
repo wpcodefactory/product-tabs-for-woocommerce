@@ -46,6 +46,12 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_General' ) ) :
 				array(
 					'title' => __( 'Product Tabs', 'product-tabs-for-woocommerce' ),
 					'type'  => 'title',
+					'desc'  => sprintf(
+						/* Translators: %1$s: Link to the settings section, %2$s: Link to the products list. */
+						__( 'To add a tab to all products, or to some categories, go to %1$s. To add a tab to one product, open it in %2$s and find the "Custom Product Tabs" box.', 'product-tabs-for-woocommerce' ),
+						'<a href="' . admin_url( 'admin.php?page=wc-settings&tab=alg_product_tabs&section=global' ) . '">' . __( 'Custom Tabs: All Products', 'product-tabs-for-woocommerce' ) . '</a>',
+						'<a href="' . admin_url( 'edit.php?post_type=product' ) . '">' . __( 'Products', 'product-tabs-for-woocommerce' ) . '</a>'
+					),
 					'id'    => 'alg_wc_product_tabs_plugin_options',
 				),
 				array(
@@ -125,7 +131,7 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Settings_General' ) ) :
 					),
 					'type'     => 'checkbox',
 					'id'       => 'alg_wc_product_tabs_wpautop',
-					'default'  => 'no',
+					'default'  => alg_wc_product_tabs()->core->get_new_store_default(),
 				),
 				array(
 					'type' => 'sectionend',

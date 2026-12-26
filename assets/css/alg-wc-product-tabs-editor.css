@@ -1,0 +1,77 @@
+/* Product Tabs for WooCommerce: tab type, questions and "Write with AI". For the settings and the product box. */
+/* The button styles would show hidden buttons. */
+.alg-wc-pt .button[hidden] {
+	display: none;
+}
+
+.alg-wc-pt-faq-row,
+.alg-wc-pt-ai-panel {
+	box-sizing: border-box;
+	margin: 0 0 12px;
+	padding: 12px;
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+	background: #fafafa;
+}
+
+.alg-wc-pt-ai-panel {
+	max-width: 600px;
+	margin: 10px 0 0;
+}
+
+.alg-wc-pt-faq-row > label,
+.alg-wc-pt-ai-panel > label {
+	display: block;
+	margin: 0 0 4px;
+	font-weight: 500;
+}
+
+.alg-wc-pt-faq-row > input[type="text"],
+.alg-wc-pt-faq-row > textarea,
+.alg-wc-pt-ai-panel > select,
+.alg-wc-pt-ai-panel > textarea {
+	box-sizing: border-box;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 0 10px !important;
+}
+
+.alg-wc-pt-faq-actions {
+	display: flex;
+	gap: 16px;
+}
+
+.alg-wc-pt-faq-row:first-child .alg-wc-pt-faq-up {
+	display: none;
+}
+
+.button.alg-wc-pt-ai-button {
+	margin-inline-start: 8px;
+	vertical-align: middle;
+}
+
+.alg-wc-pt-ai-button svg {
+	margin-inline-end: 6px;
+	vertical-align: -3px;
+}
+
+.alg-wc-pt-ai-status {
+	margin: 8px 0 0;
+}
+
+.alg-wc-pt-ai-status:empty {
+	display: none;
+}
+
+.alg-wc-pt-ai-status.is-error,
+.alg-wc-pt-fill {
+	color: #b32d2e;
+}
+
+@media screen and (max-width: 782px) {
+
+	.button.alg-wc-pt-ai-button {
+		display: inline-block;
+		margin: 8px 0 0;
+	}
+}

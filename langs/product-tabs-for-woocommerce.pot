@@ -2,21 +2,22 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Additional Custom Product Tabs for WooCommerce 1.8.1\n"
+"Project-Id-Version: Additional Custom Product Tabs for WooCommerce 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/product-tabs-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T12:48:18+00:00\n"
+"POT-Creation-Date: 2026-12-26T19:16:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-tabs-for-woocommerce\n"
 
 #. Plugin Name of the plugin
 #: product-tabs-for-woocommerce.php
-#: includes/class-alg-wc-product-tabs.php:236
+#: includes/class-alg-wc-product-tabs.php:240
+#: includes/settings/class-alg-wc-settings-product-tabs.php:162
 msgid "Additional Custom Product Tabs for WooCommerce"
 msgstr ""
 
@@ -40,233 +41,772 @@ msgstr ""
 msgid "https://wpfactory.com"
 msgstr ""
 
-#: includes/class-alg-wc-product-tabs.php:187
+#: includes/class-alg-wc-product-tabs-ai.php:64
+#: includes/class-alg-wc-product-tabs.php:239
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:47
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:58
+#: includes/settings/class-alg-wc-settings-product-tabs.php:35
+msgid "Product Tabs"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:121
+msgid "Care and cleaning"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:122
+msgid "Size and fit"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:123
+msgid "Shipping and returns"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:124
+msgid "How to use"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:125
+msgid "Product details"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:126
+msgid "What the tab title says"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:148
+msgid "Write with AI: turn on"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:158
+msgid "Write with AI"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:160
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:150
+msgid "What is it about?"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:162
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:154
+msgid "Facts or wishes (optional)"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:164
+msgid "Write"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:165
+msgid "Uses AI credits, usually 1. Nothing is saved until you save."
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:180
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:441
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:447
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:291
+msgid "The AI answer was empty, so nothing was charged. Please try again."
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:351
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:580
+msgid "Turn on AI first: connect this site on WPFactory > AI Credits."
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:356
+msgid "WPFactory AI does not write product tabs yet. Nothing was charged. Please try again later."
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-ai.php:373
+msgid "The AI did not finish the text, so nothing was charged. Please try again."
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:48
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:257
+msgid "Text"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:49
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:90
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:253
+#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:218
+msgid "Questions and answers"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:181
+msgid "Add a question"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:199
+msgid "Question"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:201
+msgid "Answer"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:204
+msgid "Move up"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:205
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:84
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:115
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:146
+msgid "Remove"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:267
+msgid "Replace the text that is in this tab now?"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:268
+msgid "Writing..."
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:269
+msgid "Read the text before you save it."
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:270
+msgid "This text has parts to fill in: look for \"[fill in: ...]\". Shoppers would see them."
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:271
+msgid "A tab still has parts to fill in: \"[fill in: ...]\". Shoppers would see them. Save anyway?"
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs-faq.php:272
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:74
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/class-alg-wc-product-tabs.php:191
 msgid "Settings"
 msgstr ""
 
-#: includes/class-alg-wc-product-tabs.php:192
+#: includes/class-alg-wc-product-tabs.php:196
 msgid "Go Pro"
 msgstr ""
 
-#: includes/class-alg-wc-product-tabs.php:235
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:47
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:52
-#: includes/settings/class-alg-wc-settings-product-tabs.php:35
-msgid "Product Tabs"
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:224
+msgid "It stopped before the text was ready."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:339
+msgid "This draft does not exist anymore."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:342
+msgid "The tab of this product has a text now, so it was not replaced."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:349
+msgid "A tab needs a title and content."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:395
+msgid "Writing in the background. You can leave this page."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:396
+msgid "The writing was interrupted. Click \"Continue\" to go on."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:397
+msgid "Paused:"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:398
+msgid "Stopped."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:399
+msgid "Finished."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:402
+msgid "Stopping after this product."
+msgstr ""
+
+#. Translators: %1$s: Number of finished products, %2$s: Number of all products.
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:406
+#, php-format
+msgid "%1$s of %2$s product."
+msgid_plural "%1$s of %2$s products."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of drafts.
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:409
+#, php-format
+msgid "%s draft written."
+msgid_plural "%s drafts written."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:463
+msgid "Enter the title of the tab."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:466
+msgid "No products to write for. Products that have a draft, or a text in this tab, are left out."
+msgstr ""
+
+#. Translators: %1$s: Number of products, %2$s: Number of credits.
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:553
+#, php-format
+msgid "%1$s product, usually about %2$s credit."
+msgid_plural "%1$s products, usually about %2$s credits."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of credits.
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:560
+#, php-format
+msgid "You have %s credit."
+msgid_plural "You have %s credits."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:562
+msgid "If the credits run out, the writing pauses."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-drafts.php:577
+msgid "Drafts are being written already. Wait until it is finished, or stop it."
+msgstr ""
+
+#. Translators: %d: Number of the question set.
+#: includes/pro/class-alg-wc-product-tabs-pro-faq-sets.php:76
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:77
+#, php-format
+msgid "Set #%d"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:33
+msgid "AI Drafts"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:75
+msgid "Complete the \"[fill in: ...]\" parts first."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:76
+msgid "Approved. The tab is on the product page now."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:77
+msgid "View product"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:78
+msgid "Draft deleted."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:79
+msgid "Delete all drafts? This cannot be undone. The tabs of your products do not change."
+msgstr ""
+
+#. Translators: %d: Number of products.
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:81
+#, php-format
+msgid "and %d more"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:98
+msgid "Write a tab for many products"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:99
+msgid "AI writes a draft for each product, from its name, description, categories and attributes. Shoppers do not see a draft until you approve it."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:102
+msgid "First enable the section \"Custom Tabs: Per Product\"."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:107
+msgid "Turn on AI"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:109
+msgid "Ask an administrator to turn on AI on WPFactory > AI Credits."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:116
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:53
+msgid "Products"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:127
+msgid "All published products"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:134
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:248
+msgid "Tab title"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:138
+msgid "Tab number"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:141
+msgid "The number of the tab in the \"Custom Product Tabs\" box of the product."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:142
+msgid "Also write for products that have a text in this tab. It is replaced when you approve the draft."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:146
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:237
+#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:207
+msgid "Type"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:160
+msgid "Check products and cost"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:161
+msgid "Write the drafts"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:169
+msgid "Stop"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:170
+msgid "Continue"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:171
+msgid "Try the failed ones again"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:172
+msgid "Show the new drafts"
+msgstr ""
+
+#. Translators: %s: Number of drafts.
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:205
+#, php-format
+msgid "%s draft to review"
+msgid_plural "%s drafts to review"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:208
+msgid "Read each text and check the facts. You can change it before you approve it."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:215
+msgid "Approve all on this page"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:216
+msgid "Delete all drafts"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:256
+msgid "Edit the text"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:264
+msgid "Approve"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-drafts.php:265
+msgid "Delete draft"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:33
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:48
+msgid "Question Sets"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:50
+msgid "Write questions and answers once, and use them for many products. A change here shows on all of them."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:51
+msgid "To show the sets: in \"Custom Tabs: All Products\", set the type of a tab to \"Questions and answers\", and choose the sets there."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:55
+msgid "Number of sets"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:56
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:189
+msgid "Click \"Save changes\" after you change this number."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:69
+msgid "Categories"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:70
+#: includes/settings/class-alg-wc-settings-product-tabs.php:395
+msgid "Tags"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:71
+#: includes/settings/class-alg-wc-settings-product-tabs.php:396
+msgid "Brands"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:82
+msgid "Name"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:83
+msgid "Only you see this name."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:91
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:215
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:245
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:254
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:71
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:102
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:133
+#: includes/settings/class-alg-wc-product-tabs-settings-variations.php:71
+#: includes/settings/class-alg-wc-product-tabs-settings-variations.php:79
+msgid "You can use shortcodes here."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-section-faq-sets.php:99
+msgid "The set is for products that match one of the chosen categories, tags or brands. Leave them all empty to use it for all products."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:91
+msgid "Tags to hide this tab for"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:92
+msgid "Tags to show this tab for"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:93
+msgid "Brands to hide this tab for"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:94
+msgid "Brands to show this tab for"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:99
+#: includes/settings/class-alg-wc-settings-product-tabs.php:394
+msgid "Question sets"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:100
+msgid "Shown after the questions of this tab, on the products that each set is for. You write the sets in \"Question Sets\"."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:111
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:263
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:272
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:283
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:292
+msgid "Leave empty to show to all products."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:122
+msgid "User roles to show this tab for"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:123
+msgid "Leave empty to show to everybody. If your site has a page cache, do not cache product pages for logged-in users."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:129
+msgid "Guest (not logged in)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:134
+msgid "Start date"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:135
+msgid "The first day the tab is shown. Leave empty to show it right away."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:141
+msgid "End date"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:142
+msgid "The last day the tab is shown. Leave empty for no end."
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:170
+msgid "Products to remove this tab from"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:178
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:121
+msgid "Search for a product&hellip;"
+msgstr ""
+
+#: includes/pro/class-alg-wc-product-tabs-pro-settings.php:182
+msgid "Categories to remove this tab from"
 msgstr ""
 
 #: includes/settings/class-alg-wc-product-tabs-settings-general.php:33
 msgid "General"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:53
-msgid "Enable plugin"
+#. Translators: %1$s: Link to the settings section, %2$s: Link to the products list.
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:51
+#, php-format
+msgid "To add a tab to all products, or to some categories, go to %1$s. To add a tab to one product, open it in %2$s and find the \"Custom Product Tabs\" box."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:59
-msgid "Sections"
-msgstr ""
-
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:63
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:33
-msgid "Standard Tabs"
-msgstr ""
-
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:65
-msgid "Customizes standard WooCommerce product tabs."
-msgstr ""
-
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:75
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:52
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:81
 #: includes/settings/class-alg-wc-product-tabs-settings-global.php:33
 msgid "Custom Tabs: All Products"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:77
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:59
+msgid "Enable plugin"
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:65
+msgid "Sections"
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:69
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:33
+msgid "Standard Tabs"
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:71
+msgid "Customizes standard WooCommerce product tabs."
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:83
 msgid "Adds custom product tabs for all products globally."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:87
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:93
 #: includes/settings/class-alg-wc-product-tabs-settings-local.php:33
 msgid "Custom Tabs: Per Product"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:89
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:95
 msgid "Sets options for custom tabs on per product basis (when enabled, will add meta boxes on each product's admin edit page)."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:99
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:105
 #: includes/settings/class-alg-wc-product-tabs-settings-variations.php:35
 msgid "Variations Tabs"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:101
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:107
 msgid "Automatically add variations tabs to all variable products."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:114
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:284
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:120
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:312
 msgid "Advanced Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:119
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:125
 msgid "HTML paragraph tags"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:120
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:126
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:358
 #: includes/settings/class-alg-wc-product-tabs-settings-local.php:62
 msgid "Enable"
 msgstr ""
 
 #. Translators: %s: HTML paragraph tag.
-#: includes/settings/class-alg-wc-product-tabs-settings-general.php:123
+#: includes/settings/class-alg-wc-product-tabs-settings-general.php:129
 #, php-format
 msgid "Replaces double line breaks with HTML paragraph tags (%s) in the custom tabs content."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:163
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:78
+msgid "This is the ID of a standard tab. Your tab replaces it."
+msgstr ""
+
+#. Translators: %d: Tab number.
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:84
+#, php-format
+msgid "Tab #%d has the same ID. If both are for the same product, only the last one is shown."
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:174
 msgid "Custom Product Tabs: All Products"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:165
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:176
 msgid "This section lets you add custom product tabs for all products globally. You can use shortcodes in tab's content."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:169
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:177
+msgid "A tab is shown when it has a title and content."
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:181
 #: includes/settings/class-alg-wc-product-tabs-settings-local.php:54
 msgid "Custom tabs"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:169
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:181
 msgid "All products"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:170
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:182
 #: includes/settings/class-alg-wc-product-tabs-settings-local.php:55
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:53
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:54
 #: includes/settings/class-alg-wc-product-tabs-settings-variations.php:58
 msgid "Enable section"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:176
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:188
 msgid "Custom product tabs number"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:177
-msgid "Click \"Save changes\" after you change this number."
-msgstr ""
-
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:196
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:209
 msgid "Tab"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:201
-#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:167
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:214
+#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:187
 #: includes/settings/class-alg-wc-product-tabs-settings-section.php:110
 #: includes/settings/class-alg-wc-product-tabs-settings-section.php:115
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:68
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:99
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:130
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:69
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:100
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:131
 #: includes/settings/class-alg-wc-product-tabs-settings-variations.php:70
 msgid "Title"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:202
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:223
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:70
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:101
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:132
-#: includes/settings/class-alg-wc-product-tabs-settings-variations.php:71
-#: includes/settings/class-alg-wc-product-tabs-settings-variations.php:79
-msgid "You can use shortcodes here."
-msgstr ""
-
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:209
-#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:173
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:222
+#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:193
 msgid "ID"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:210
-#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:174
-msgid "This must be unique and cannot be empty."
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:223
+#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:194
+msgid "Used in the link to the tab: #tab-ID. Each tab needs its own ID."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:216
-#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:180
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:77
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:108
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:139
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:230
+#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:200
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:78
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:109
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:140
 #: includes/settings/class-alg-wc-product-tabs-settings-variations.php:64
 msgid "Position"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:222
-#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:186
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:231
+msgid "Tabs with a lower number come first. Description is 10, Additional information is 20 and Reviews is 30, unless changed in \"Standard Tabs\"."
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:244
+#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:212
 #: includes/settings/class-alg-wc-product-tabs-settings-section.php:116
 #: includes/settings/class-alg-wc-product-tabs-settings-variations.php:78
 msgid "Content"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:231
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:261
 msgid "Products to hide this tab for"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:232
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:262
 msgid "To hide this tab from some products, enter products here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:233
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:243
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:254
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:264
-msgid "Leave empty to show to all products."
-msgstr ""
-
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:241
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:270
 msgid "Categories to hide this tab for"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:242
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:271
 msgid "To hide this tab from some categories, enter categories here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:252
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:281
 msgid "Products to show this tab for"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:253
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:282
 msgid "To show this tab only for some products, enter products here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:262
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:290
 msgid "Categories to show this tab for"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:263
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:291
 msgid "To show this tab only for some categories, enter categories here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:289
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:317
 msgid "Products Show/Hide options type"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:294
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:322
 msgid "Multiselect list"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:295
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:323
 msgid "Comma separated text: IDs"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:296
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:324
 msgid "Comma separated text: SKUs"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:303
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:331
 msgid "Add SKU to products lists"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-global.php:304
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:332
 msgid "Enable this, if you want SKUs to be added to the products lists in \"Products to hide this tab\" and \"Products to show this tab\" options."
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:339
+msgid "When a tab has several \"show\" rules"
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:340
+msgid "For example, a tab with one product and one category to show it for. The \"hide\" rules always win."
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:345
+msgid "The product must match all of them"
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:346
+msgid "One match is enough"
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:350
+msgid "Subcategories"
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:351
+msgid "Category rules also cover products in subcategories"
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:357
+#: includes/settings/class-alg-wc-product-tabs-settings-local.php:61
+msgid "Enable WP editor"
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-global.php:359
+msgid "Shows the WordPress editor for the content of the tabs, instead of a plain text box."
 msgstr ""
 
 #: includes/settings/class-alg-wc-product-tabs-settings-local.php:48
@@ -281,27 +821,27 @@ msgstr ""
 msgid "Per product"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-local.php:61
-msgid "Enable WP editor"
-msgstr ""
-
 #: includes/settings/class-alg-wc-product-tabs-settings-local.php:68
 msgid "Default per product custom product tabs number"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:116
+#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:139
 msgid "Custom Product Tabs"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:147
+#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:167
 msgid "Total number of custom tabs"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:159
+#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:179
 msgid "Save product after you change this number."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:194
+#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:201
+msgid "Tabs with a lower number come first. Description is 10, Additional information is 20 and Reviews is 30, unless changed in the settings."
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-per-product.php:225
 msgid "Custom Product Tab"
 msgstr ""
 
@@ -347,37 +887,35 @@ msgstr ""
 msgid "This section lets you customize standard product tabs."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:52
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:49
+msgid "Tabs with a lower position number come first."
+msgstr ""
+
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:53
 msgid "Standard product tabs"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:63
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:64
 msgid "Description"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:69
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:100
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:131
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:70
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:101
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:132
 msgid "Leave blank for WooCommerce default title."
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:83
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:114
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:145
-msgid "Remove"
-msgstr ""
-
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:84
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:115
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:146
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:85
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:116
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:147
 msgid "Remove tab from product page"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:94
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:95
 msgid "Additional information"
 msgstr ""
 
-#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:125
+#: includes/settings/class-alg-wc-product-tabs-settings-standard.php:126
 msgid "Reviews"
 msgstr ""
 
@@ -393,22 +931,124 @@ msgstr ""
 msgid "Variations tabs"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-product-tabs.php:59
+#. Translators: %s: Version number.
+#: includes/settings/class-alg-wc-settings-product-tabs.php:166
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:176
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:177
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:181
+msgid "Settings sections"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:326
+msgid "AI drafts of a tab for all products of a category"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:327
+msgid "Question sets for categories, tags or brands"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:328
+msgid "Show or hide a tab by product tag or brand"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:329
+msgid "Tabs for chosen user roles or guests only"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:330
+msgid "Start and end dates for a tab"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:331
+msgid "Remove the standard tabs from chosen products or categories"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:334
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:336
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:353
+msgid "Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:358
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:391
+msgid "More rules for each tab"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:392
+msgid "For example, a \"Wholesale prices\" tab only for wholesale customers, or a \"Christmas delivery\" tab only in December."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:394
+msgid "Write questions and answers once, and use them for categories, tags or brands."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:395
+msgid "Show or hide the tab for products with a tag."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:396
+msgid "Show or hide the tab for products of a brand."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:397
+msgid "User roles"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:397
+msgid "Show the tab only to some user roles, or only to guests."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:398
+msgid "Dates"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:398
+msgid "Show the tab from a start date until an end date."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:406
+msgid "Remove a standard tab from some products only"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:407
+msgid "Choose products or categories for each of the three tabs above."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-product-tabs.php:537
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-product-tabs.php:64
+#: includes/settings/class-alg-wc-settings-product-tabs.php:542
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-product-tabs.php:65
+#: includes/settings/class-alg-wc-settings-product-tabs.php:543
 msgid "Reset"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-product-tabs.php:66
+#: includes/settings/class-alg-wc-settings-product-tabs.php:544
 msgid "Check the box and save changes to reset."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-product-tabs.php:106
+#: includes/settings/class-alg-wc-settings-product-tabs.php:584
 msgid "Your settings have been reset."
 msgstr ""

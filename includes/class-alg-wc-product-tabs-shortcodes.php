@@ -72,6 +72,64 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Shortcodes' ) ) :
 		}
 
 		/**
+		 * Is it a hidden custom field? WooCommerce fields that shoppers see on the product page are not hidden.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 *
+		 * @param string $key Meta key.
+		 *
+		 * @return bool
+		 */
+		public function is_hidden_field( $key ) {
+			$public_keys = array( '_sku', '_global_unique_id', '_price', '_regular_price', '_sale_price', '_stock', '_stock_status', '_weight', '_length', '_width', '_height' );
+			return ( is_protected_meta( $key, 'post' ) && ! in_array( $key, $public_keys, true ) );
+		}
+
+		/**
+		 * Can the shortcode show data of this product?
+		 *
+		 * In the plugin's own tabs: always. In other places (e.g., posts and pages) anybody who can write a draft can use the shortcodes,
+		 * so there it is only what shoppers can see, unless the author of the post can edit the product.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 *
+		 * @param int  $product_id Product ID.
+		 * @param bool $is_private Whether it is data that shoppers do not see.
+		 *
+		 * @return bool
+		 */
+		public function is_readable( $product_id, $is_private = false ) {
+			if ( ! empty( $this->product_id ) ) {
+				return true;
+			}
+
+			$target      = get_post( $product_id );
+			$post        = get_post();
+			$is_readable = false;
+			if ( $target ) {
+				if ( $post && $post->post_author && user_can( (int) $post->post_author, 'edit_post', $target->ID ) ) {
+					$is_readable = true;
+				} elseif ( ! $is_private && in_array( $target->post_type, array( 'product', 'product_variation' ), true ) ) {
+					$parent      = ( 'product_variation' === $target->post_type ? get_post( $target->post_parent ) : $target );
+					$is_readable = ( $parent && 'publish' === $target->post_status && 'publish' === $parent->post_status && '' === $parent->post_password );
+				}
+			}
+
+			/**
+			 * Filters whether a shortcode outside of the plugin's tabs can show data of a product.
+			 *
+			 * @since 2.0.0
+			 *
+			 * @param bool $is_readable Whether the data can be shown.
+			 * @param int  $product_id  Product ID.
+			 * @param bool $is_private  Whether it is data that shoppers do not see.
+			 */
+			return (bool) apply_filters( 'alg_wc_product_tabs_shortcode_is_readable', $is_readable, $product_id, $is_private );
+		}
+
+		/**
 		 * Output.
 		 *
 		 * @version 1.8.0
@@ -85,7 +143,10 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Shortcodes' ) ) :
 		 * @todo (feature) Add `lang` and `not_lang` atts?
 		 */
 		public function output( $content, $atts ) {
-			if ( '' === $content || false === $content ) {
+			// Dates are objects, `true` is `1`.
+			$content = ( is_scalar( $content ) || ( is_object( $content ) && method_exists( $content, '__toString' ) ) ? (string) $content : '' );
+
+			if ( '' === $content ) {
 				return ( isset( $atts['on_empty'] ) ? wp_kses_post( $atts['on_empty'] ) : '' );
 			} else {
 				return (
@@ -112,7 +173,7 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Shortcodes' ) ) :
 				return '';
 			}
 			$product = wc_get_product( $product_id );
-			if ( ! $product ) {
+			if ( ! $product || ! $this->is_readable( $product_id ) ) {
 				return '';
 			}
 
@@ -138,7 +199,7 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Shortcodes' ) ) :
 				return '';
 			}
 			$product = wc_get_product( $product_id );
-			if ( ! $product ) {
+			if ( ! $product || ! $this->is_readable( $product_id, 0 === strpos( $atts['name'], 'get_cogs' ) ) ) {
 				return '';
 			}
 
@@ -152,6 +213,7 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Shortcodes' ) ) :
 							'wc_get_price_including_tax',
 							'wc_get_price_excluding_tax',
 							'wc_get_price_to_display',
+							'wc_get_stock_html',
 						)
 					);
 					if ( in_array( $func, $allowed_functions, true ) ) {
@@ -162,16 +224,24 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Shortcodes' ) ) :
 				$allowed_functions = apply_filters(
 					'alg_wc_product_tabs_shortcode_allowed_functions',
 					array(
+						'add_to_cart_text',
 						'add_to_cart_url',
 						'get_average_rating',
 						'get_backorders',
 						'get_catalog_visibility',
+						'get_categories',
 						'get_clone_mode',
 						'get_cogs_effective_value',
 						'get_cogs_total_value',
 						'get_cogs_value',
 						'get_cogs_value_html',
+						'get_date_created',
+						'get_date_modified',
+						'get_date_on_sale_from',
+						'get_date_on_sale_to',
 						'get_description',
+						'get_dimensions',
+						'get_display_price',
 						'get_download_expiry',
 						'get_download_limit',
 						'get_downloadable',
@@ -194,13 +264,15 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Shortcodes' ) ) :
 						'get_object_read',
 						'get_parent_id',
 						'get_permalink',
-						'get_post_password',
 						'get_price',
+						'get_price_excluding_tax',
 						'get_price_html',
+						'get_price_including_tax',
 						'get_price_suffix',
 						'get_purchase_note',
 						'get_purchase_quantity_step',
 						'get_rating_count',
+						'get_rating_html',
 						'get_regular_price',
 						'get_review_count',
 						'get_reviews_allowed',
@@ -215,14 +287,35 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Shortcodes' ) ) :
 						'get_stock_managed_by_id',
 						'get_stock_quantity',
 						'get_stock_status',
+						'get_tags',
 						'get_tax_class',
 						'get_tax_status',
 						'get_title',
 						'get_total_sales',
+						'get_total_stock',
 						'get_type',
+						'get_variation_price',
+						'get_variation_regular_price',
+						'get_variation_sale_price',
 						'get_virtual',
 						'get_weight',
 						'get_width',
+						'has_child',
+						'has_dimensions',
+						'has_weight',
+						'is_downloadable',
+						'is_featured',
+						'is_in_stock',
+						'is_on_backorder',
+						'is_on_sale',
+						'is_purchasable',
+						'is_shipping_taxable',
+						'is_sold_individually',
+						'is_taxable',
+						'is_virtual',
+						'is_visible',
+						'needs_shipping',
+						'single_add_to_cart_text',
 					)
 				);
 				if ( in_array( $func, $allowed_functions, true ) ) {
@@ -244,7 +337,7 @@ if ( ! class_exists( 'Alg_WC_Product_Tabs_Shortcodes' ) ) :
 		public function product_meta( $atts ) {
 			if ( isset( $atts['key'] ) ) {
 				$product_id = $this->get_product_id( $atts );
-				if ( $product_id ) {
+				if ( $product_id && $this->is_readable( $product_id, $this->is_hidden_field( $atts['key'] ) ) ) {
 					return $this->output( get_post_meta( $product_id, $atts['key'], true ), $atts );
 				}
 			}
